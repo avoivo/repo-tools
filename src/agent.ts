@@ -1,0 +1,79 @@
+import { createAgent, ReactAgent } from "langchain";
+import { ChatOllama, OllamaEmbeddings } from "@langchain/ollama";
+import { ChatVertexAI, VertexAIEmbeddings } from "@langchain/google-vertexai";
+import { ChromaClient } from "chromadb";
+import { BaseChatModel } from "@langchain/core/language_models/chat_models";
+import { Embeddings } from "@langchain/core/embeddings";
+import { type ModelConfig } from "./types.js";
+import createIndexRepositoryTool from "./tools/indexRepository.js";
+import createListIndexedFilesTool from "./tools/listIndexedFiles.js";
+import { COLLECTION_NAME } from "./consts.js";
+
+// Initialize ChromaDB client
+const chromaClient = new ChromaClient();
+
+// Global variables for model and embeddings (will be initialized based on config)
+let model: BaseChatModel;
+let embeddings: Embeddings;
+
+// Helper function to initialize models based on configuration
+async function initializeModels(config: ModelConfig): Promise<void> {
+    console.log(`Initializing models with provider: ${config.provider}`);
+
+    if (config.provider === 'ollama') {
+        console.log(`Using Ollama with model: ${config.model}, embeddings: ${config.embeddingModel}`);
+
+        model = new ChatOllama({
+            model: config.model,
+            temperature: config.temperature ?? 0.7,
+        });
+
+        embeddings = new OllamaEmbeddings({
+            model: config.embeddingModel,
+        });
+    } else if (config.provider === 'vertexai') {
+        console.log(`Using Vertex AI with model: ${config.model}, embeddings: ${config.embeddingModel}`);
+
+        // Set credentials if provided
+        if (config.credentials) {
+            process.env.GOOGLE_APPLICATION_CREDENTIALS = config.credentials;
+            console.log(`Using credentials from: ${config.credentials}`);
+        }
+
+        model = new ChatVertexAI({
+            model: config.model,
+            temperature: config.temperature ?? 0.7,
+            location: config.location,
+        });
+
+        embeddings = new VertexAIEmbeddings({
+            model: config.embeddingModel,
+            location: config.location,
+        });
+    } else {
+        throw new Error(`Unsupported provider: ${(config as any).provider}`);
+    }
+
+    console.log('Models initialized successfully');
+}
+
+
+// Function to create agent with specified configuration
+async function createCodeAgent(config: ModelConfig): Promise<ReactAgent> {
+    await initializeModels(config);
+
+
+    const agent: ReactAgent = createAgent({
+        model: model,
+        tools: [
+            createIndexRepositoryTool(embeddings, chromaClient),
+            createListIndexedFilesTool(chromaClient),
+        ],
+    });
+
+    return agent;
+}
+
+export {
+    createCodeAgent,
+};

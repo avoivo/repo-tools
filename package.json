@@ -1,0 +1,28 @@
+{
+  "name": "repo-tools",
+  "version": "1.0.0",
+  "description": "AI tools for repo analyse and codegen",
+  "license": "ISC",
+  "author": "tvoivodas@gmail.com",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@langchain/google-vertexai": "^1.0.0",
+    "@langchain/ollama": "^1.0.1",
+    "@langchain/textsplitters": "^1.0.0",
+    "chromadb": "^3.1.2",
+    "langchain": "^1.0.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
