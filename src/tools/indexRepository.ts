@@ -42,7 +42,10 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
             console.log(`Creating new collection ${collectionName}`);
             collection = await chromaClient.createCollection({
                 name: collectionName!,
-                // metadata: { "hnsw:space": "cosine" },
+                metadata: {
+                    "hnsw:space": "cosine",
+                    "custom:root": repoPath,
+                },
             });
 
             const textSplitter = new RecursiveCharacterTextSplitter({
