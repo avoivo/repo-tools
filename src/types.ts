@@ -2,7 +2,11 @@ export interface BaseModelConfig {
     model: string;
     embeddingModel: string;
     temperature?: number;
-    [key: string]: string | number | boolean | undefined;
+    tools?: {
+        index?: Boolean;
+        list?: Boolean;
+        search?: Boolean;
+    }
 }
 
 export interface OllamaConfig extends BaseModelConfig {

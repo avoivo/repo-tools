@@ -61,7 +61,6 @@ export function getConfig(): ModelConfig {
 
         return {
             provider: 'vertexai',
-            projectId: process.env.GCP_PROJECT_ID,
             location: process.env.GCP_LOCATION || 'us-central1',
             model: process.env.VERTEX_MODEL || 'gemini-1.5-flash',
             embeddingModel: process.env.VERTEX_EMBEDDING_MODEL || 'text-embedding-004',

@@ -43,7 +43,12 @@ program
             console.log(chalk.gray(`  Overlap: ${options.overlap}\n`));
 
             spinner.start('Creating agent...');
-            const agent = await createCodeAgent(config);
+            const agent = await createCodeAgent({
+                ...config,
+                tools: {
+                    index: true,
+                }
+            });
             spinner.succeed('Agent created');
 
             spinner.start('Indexing repository... (this may take a while)');
@@ -84,7 +89,12 @@ program
             console.log(chalk.gray(`  Collection: ${options.collection}\n`));
 
             spinner.start('Creating agent...');
-            const agent = await createCodeAgent(config);
+            const agent = await createCodeAgent({
+                ...config,
+                tools: {
+                    list: true,
+                }
+            });
             spinner.succeed('Agent created');
 
             spinner.start('Retrieving indexed files...');
@@ -125,7 +135,13 @@ program
             console.log(chalk.gray(`  Collection: ${options.collection}\n`));
 
             spinner.start('Creating agent...');
-            const agent = await createCodeAgent(config);
+            const agent = await createCodeAgent({
+                ...config,
+                tools: {
+                    list: true,
+                    search: true,
+                }
+            });
             spinner.succeed('Agent created');
 
             spinner.start('Asking the agent...');

@@ -62,14 +62,23 @@ async function initializeModels(config: ModelConfig): Promise<void> {
 async function createCodeAgent(config: ModelConfig): Promise<ReactAgent> {
     await initializeModels(config);
 
+    const tools = [];
+
+    if (config?.tools?.index) {
+        tools.push(createIndexRepositoryTool(embeddings, chromaClient))
+    }
+
+    if (config?.tools?.list) {
+        tools.push(createListIndexedFilesTool(chromaClient))
+    }
+
+    if (config?.tools?.search) {
+        tools.push(createSearchRepositoryTool(embeddings, chromaClient))
+    }
 
     const agent: ReactAgent = createAgent({
         model: model,
-        tools: [
-            createIndexRepositoryTool(embeddings, chromaClient),
-            createListIndexedFilesTool(chromaClient),
-            createSearchRepositoryTool(embeddings, chromaClient),
-        ],
+        tools,
     });
 
     return agent;
