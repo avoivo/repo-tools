@@ -1,8 +1,6 @@
 import { tool } from "langchain";
 import { ChromaClient, FloatInvertedIndexConfig, type Collection } from "chromadb";
-// import { toChunkMetadata } from "../helpers.js";
 import z from "zod";
-import { COLLECTION_NAME } from "../consts.js";
 
 // Tool to list indexed files
 const createListIndexedFilesTool = (chromaClient: ChromaClient) => tool(
@@ -10,12 +8,12 @@ const createListIndexedFilesTool = (chromaClient: ChromaClient) => tool(
         collectionName?: string;
     }): Promise<string> => {
         const {
-            collectionName = COLLECTION_NAME,
+            collectionName,
         } = input;
 
         try {
             console.log(`Listing indexed files in collection ${collectionName}`);
-            const collection: Collection = await chromaClient.getCollection({ name: collectionName });
+            const collection: Collection = await chromaClient.getCollection({ name: collectionName! });
             const results = await collection.get({});
 
             const files = new Set<string>();
@@ -39,7 +37,7 @@ const createListIndexedFilesTool = (chromaClient: ChromaClient) => tool(
         name: "list_indexed_files",
         description: "List all files that have been indexed in the repository",
         schema: z.object({
-            collectionName: z.string().optional().describe("Name of the ChromaDB collection"),
+            collectionName: z.string().describe("Name of the ChromaDB collection"),
         }),
     }
 );

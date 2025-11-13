@@ -7,7 +7,6 @@ import { Embeddings } from "@langchain/core/embeddings";
 import { type ModelConfig } from "./types.js";
 import createIndexRepositoryTool from "./tools/indexRepository.js";
 import createListIndexedFilesTool from "./tools/listIndexedFiles.js";
-import { COLLECTION_NAME } from "./consts.js";
 
 // Initialize ChromaDB client
 const chromaClient = new ChromaClient();

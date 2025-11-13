@@ -1,8 +1,8 @@
-// import { Metadata } from "chromadb";
-import { type FileInfo } from "./types.js";
+import { type FileInfo, type ModelConfig } from "./types.js";
 import { Dirent } from "fs";
 import * as fs from "fs/promises";
 import path from "path";
+import chalk from 'chalk';
 import { CODE_EXTENSIONS, IGNORED_DIRS } from "./consts.js";
 
 function isPathWithinRoot(root: string, targetPath: string): boolean {
@@ -48,4 +48,68 @@ export async function traverseRepository(dir: string, repoPath: string, files: F
             }
         }
     }
+}
+
+// Helper to get configuration
+export function getConfig(): ModelConfig {
+    const useVertexAI = process.env.USE_VERTEX_AI === 'true';
+
+    if (useVertexAI) {
+        if (!process.env.GCP_PROJECT_ID) {
+            throw new Error('GCP_PROJECT_ID is required when using Vertex AI');
+        }
+
+        return {
+            provider: 'vertexai',
+            projectId: process.env.GCP_PROJECT_ID,
+            location: process.env.GCP_LOCATION || 'us-central1',
+            model: process.env.VERTEX_MODEL || 'gemini-1.5-flash',
+            embeddingModel: process.env.VERTEX_EMBEDDING_MODEL || 'text-embedding-004',
+            temperature: parseFloat(process.env.TEMPERATURE || '0.7'),
+            credentials: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+        };
+    } else {
+        return {
+            provider: 'ollama',
+            model: process.env.OLLAMA_MODEL || 'qwen3:4b',
+            embeddingModel: process.env.OLLAMA_EMBEDDING_MODEL || 'mxbai-embed-large',
+            temperature: parseFloat(process.env.TEMPERATURE || '0.7'),
+        };
+    }
+}
+
+
+// Helper to format agent response
+export function formatAgentResponse(result: any): string {
+    // Extract the actual content from the agent response
+    if (result && result.messages && Array.isArray(result.messages)) {
+        const lastMessage = result.messages[result.messages.length - 1];
+
+        if (lastMessage && lastMessage.content) {
+            return lastMessage.content;
+        }
+    }
+
+    // Fallback to string conversion
+    return typeof result === 'string' ? result : JSON.stringify(result, null, 2);
+}
+
+// Helper to display formatted output
+export function displayOutput(title: string, content: string, type: 'success' | 'info' | 'warning' = 'info') {
+    console.log('\n' + '='.repeat(80));
+
+    switch (type) {
+        case 'success':
+            console.log(chalk.green.bold(`✓ ${title}`));
+            break;
+        case 'warning':
+            console.log(chalk.yellow.bold(`⚠ ${title}`));
+            break;
+        default:
+            console.log(chalk.blue.bold(`ℹ ${title}`));
+    }
+
+    console.log('='.repeat(80) + '\n');
+    console.log(content);
+    console.log('\n' + '='.repeat(80) + '\n');
 }

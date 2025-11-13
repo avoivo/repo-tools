@@ -6,7 +6,6 @@ import { traverseRepository } from "../helpers.js";
 import path from "path";
 import z from "zod";
 import type { FileInfo } from "../types.js";
-import { COLLECTION_NAME } from "../consts.js";
 
 // Tool to index repository into ChromaDB
 const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaClient) => tool(
@@ -18,7 +17,7 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
     }): Promise<string> => {
         const {
             repoPath,
-            collectionName = COLLECTION_NAME,
+            collectionName,
             chunkSize = 1000,
             chunkOverlap = 200
         } = input;
@@ -35,14 +34,14 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
             let collection: Collection;
             try {
                 console.log(`Deleting existing collection ${collectionName} if it exists`);
-                await chromaClient.deleteCollection({ name: collectionName });
+                await chromaClient.deleteCollection({ name: collectionName! });
             } catch (e) {
                 console.log(`Collection ${collectionName} does not exist, proceeding to create new one`);
             }
 
             console.log(`Creating new collection ${collectionName}`);
             collection = await chromaClient.createCollection({
-                name: collectionName,
+                name: collectionName!,
                 // metadata: { "hnsw:space": "cosine" },
             });
 
@@ -119,7 +118,7 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
         description: "Index a code repository into ChromaDB for semantic search. Must be called before querying the repository.",
         schema: z.object({
             repoPath: z.string().describe("Path to the repository to index"),
-            collectionName: z.string().optional().describe("Name of the ChromaDB collection"),
+            collectionName: z.string().describe("Name of the ChromaDB collection"),
             chunkSize: z.number().optional().describe("Size of text chunks for splitting"),
             chunkOverlap: z.number().optional().describe("Overlap between chunks"),
 
