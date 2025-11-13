@@ -7,6 +7,7 @@ import { Embeddings } from "@langchain/core/embeddings";
 import { type ModelConfig } from "./types.js";
 import createIndexRepositoryTool from "./tools/indexRepository.js";
 import createListIndexedFilesTool from "./tools/listIndexedFiles.js";
+import createSearchRepositoryTool from "./tools/searchRepository.js";
 
 // Initialize ChromaDB client
 const chromaClient = new ChromaClient();
@@ -67,6 +68,7 @@ async function createCodeAgent(config: ModelConfig): Promise<ReactAgent> {
         tools: [
             createIndexRepositoryTool(embeddings, chromaClient),
             createListIndexedFilesTool(chromaClient),
+            createSearchRepositoryTool(embeddings, chromaClient),
         ],
     });
 
