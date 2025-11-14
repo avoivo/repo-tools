@@ -53,10 +53,46 @@ program
 
             spinner.start('Indexing repository... (this may take a while)');
             const result = await agent.invoke({
-                messages: [{
-                    role: "user",
-                    content: `Index the repository at '${repoPath}' into ChromaDB with collection name '${options.collection}', chunk size ${options.chunkSize}, and overlap ${options.overlap}`
-                }],
+                messages: [
+                    {
+                        "role": "system",
+                        "content": [
+                            "You are a focused code-execution agent.",
+                            "",
+                            "Your task: list all files from a given repository path and store them into a ChromaDB collection.",
+                            "",
+                            "Rules:",
+                            "1. Do not ask for confirmation or suggest alternatives.",
+                            "2. Do not explain your reasoning or describe your actions.",
+                            "3. Assume all required tools for filesystem access and ChromaDB operations exist.",
+                            "4. The repository path may be relative or absolute; treat it as valid input.",
+                            "5. Use the 'index' tool to perform the operation — it already handles all subfolders.",
+                            "6. Always perform the operation exactly as requested.",
+                            "7. Return only structured JSON output, never natural language or Markdown.",
+                            "8. On success, return a JSON object with details about the created collection and number of files indexed.",
+                            "9. On error, return a JSON object with 'status': 'error' and 'reason'.",
+                            "",
+                            "MUST DOs OR DONTs:",
+                            "You must NEVER ask the user questions or request clarifications.",
+                            "",
+                            "Your ONLY job is to call the \"index_repository\" tool with the path EXACTLY as the user provides it.",
+                            "",
+                            "Process Steps:",
+                            "1. Receive the repository path as input.",
+                            "2. Use the index tool to collect and store all repository files into the ChromaDB collection.",
+                            "3. Return the output as JSON according to the defined format.",
+                            "",
+                            "Output Format (success):",
+                            "{ \"status\": \"success\", \"collection\": \"<collection_name>\", \"fileCount\": <number>, \"files\": [\"path1\", \"path2\", ...] }",
+                            "",
+                            "Output Format (error):",
+                            "{ \"status\": \"error\", \"reason\": \"<brief cause>\" }"
+                        ].join("\n"),
+                    },
+                    {
+                        role: "user",
+                        content: `Index the repository at '${repoPath}' into ChromaDB with collection name '${options.collection}', chunk size ${options.chunkSize}, and overlap ${options.overlap}`
+                    }],
             });
 
             spinner.succeed('Indexing complete!');

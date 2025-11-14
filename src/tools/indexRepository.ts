@@ -51,7 +51,17 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
             const textSplitter = new RecursiveCharacterTextSplitter({
                 chunkSize,
                 chunkOverlap,
-                separators: ["\n\n", "\nclass ", "\nfunction ", "\nconst ", "\n", " "],
+                separators: [
+                    "\nclass ",
+                    "\nfunction ",
+                    "\nfunc ",
+                    "\nconst ",
+                    "\ntype ",
+                    "\ninterface ",
+                    "\n//",
+                    "\n",
+                    ""
+                ],
             });
 
             let totalChunks: number = 0;

@@ -3,7 +3,7 @@ import { Dirent } from "fs";
 import * as fs from "fs/promises";
 import path from "path";
 import chalk from 'chalk';
-import { CODE_EXTENSIONS, IGNORED_DIRS } from "./consts.js";
+import { CODE_EXTENSIONS, EXCLUDED_EXTENSIONS, IGNORED_DIRS } from "./consts.js";
 
 function isPathWithinRoot(root: string, targetPath: string): boolean {
     const resolvedRoot = path.resolve(root);
@@ -33,6 +33,10 @@ export async function traverseRepository(dir: string, repoPath: string, files: F
             await traverseRepository(fullPath, repoPath, files);
         } else if (entry.isFile()) {
             const ext: string = path.extname(entry.name);
+            if (EXCLUDED_EXTENSIONS.some(ignored => entry.name.endsWith(ignored))) {
+                return;
+            }
+
             if (CODE_EXTENSIONS.includes(ext)) {
                 try {
                     console.log(`Reading file: ${fullPath}`);
