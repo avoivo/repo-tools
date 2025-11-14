@@ -7,6 +7,7 @@ export interface BaseModelConfig {
         list?: Boolean;
         search?: Boolean;
     }
+    repoPath?: string;
 }
 
 export interface OllamaConfig extends BaseModelConfig {

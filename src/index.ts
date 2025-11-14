@@ -47,7 +47,8 @@ program
                 ...config,
                 tools: {
                     index: true,
-                }
+                },
+                repoPath,
             });
             spinner.succeed('Agent created');
 

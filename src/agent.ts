@@ -64,8 +64,8 @@ async function createCodeAgent(config: ModelConfig): Promise<ReactAgent> {
 
     const tools = [];
 
-    if (config?.tools?.index) {
-        tools.push(createIndexRepositoryTool(embeddings, chromaClient))
+    if (config?.tools?.index && config.repoPath) {
+        tools.push(createIndexRepositoryTool(embeddings, chromaClient, config.repoPath))
     }
 
     if (config?.tools?.list) {

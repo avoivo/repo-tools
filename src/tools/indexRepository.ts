@@ -8,7 +8,7 @@ import z from "zod";
 import type { FileInfo } from "../types.js";
 
 // Tool to index repository into ChromaDB
-const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaClient) => tool(
+const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaClient, userGivenRepoPath: string) => tool(
     async (input: {
         repoPath: string;
         collectionName?: string;
@@ -28,6 +28,11 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
             // Check if embeddings are initialized
             if (!embeddings) {
                 throw new Error('Embeddings not initialized. Call initializeModels() first.');
+            }
+
+            // Paranoia check
+            if (repoPath !== userGivenRepoPath) {
+                throw new Error('Path should be the same as the user given one');
             }
 
             // Create or get collection
