@@ -81,7 +81,7 @@ program
                             "Process Steps:",
                             "1. Receive the repository path as input.",
                             "2. Use the index tool to collect and store all repository files into the ChromaDB collection.",
-                            "3. Return the output as JSON according to the defined format.",
+                            "3. Return the output as JSON according to the defined format. Dont be lazy by skipping any files or info returned in the JSON response. ",
                             "",
                             "Output Format (success):",
                             "{ \"status\": \"success\", \"collection\": \"<collection_name>\", \"fileCount\": <number>, \"files\": [\"path1\", \"path2\", ...] }",
