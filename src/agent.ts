@@ -8,6 +8,7 @@ import { type ModelConfig } from "./types.js";
 import createIndexRepositoryTool from "./tools/indexRepository.js";
 import createListIndexedFilesTool from "./tools/listIndexedFiles.js";
 import createSearchRepositoryTool from "./tools/searchRepository.js";
+import createFileSystemTool from "./tools/fileSystem.js";
 
 // Initialize ChromaDB client
 const chromaClient = new ChromaClient();
@@ -64,16 +65,20 @@ async function createCodeAgent(config: ModelConfig): Promise<ReactAgent> {
 
     const tools = [];
 
-    if (config?.tools?.index && config.repoPath) {
+    if (config.tools?.index && config.repoPath) {
         tools.push(createIndexRepositoryTool(embeddings, chromaClient, config.repoPath))
     }
 
-    if (config?.tools?.list) {
+    if (config.tools?.list) {
         tools.push(createListIndexedFilesTool(chromaClient))
     }
 
-    if (config?.tools?.search) {
+    if (config.tools?.search) {
         tools.push(createSearchRepositoryTool(embeddings, chromaClient))
+    }
+
+    if (config.tools?.fileSystem) {
+        tools.push(createFileSystemTool(chromaClient))
     }
 
     const agent: ReactAgent = createAgent({

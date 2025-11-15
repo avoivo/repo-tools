@@ -44,12 +44,15 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
                 console.log(`Collection ${collectionName} does not exist, proceeding to create new one`);
             }
 
+            const absoluteRoot = path.resolve(repoPath);
+            const normalizedRoot = path.normalize(absoluteRoot);
+
             console.log(`Creating new collection ${collectionName}`);
             collection = await chromaClient.createCollection({
                 name: collectionName!,
                 metadata: {
                     "hnsw:space": "cosine",
-                    "custom:root": repoPath,
+                    "custom:root": normalizedRoot,
                 },
             });
 

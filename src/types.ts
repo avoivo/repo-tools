@@ -1,3 +1,5 @@
+import { BlobOptions } from "buffer";
+
 export interface BaseModelConfig {
     model: string;
     embeddingModel: string;
@@ -6,6 +8,7 @@ export interface BaseModelConfig {
         index?: Boolean;
         list?: Boolean;
         search?: Boolean;
+        fileSystem?: Boolean;
     }
     repoPath?: string;
 }
