@@ -5,6 +5,7 @@ node_modules/
 dist/
 
 # Environment variables
+repo-tools.env
 .env
 .env.local
 

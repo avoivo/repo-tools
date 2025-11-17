@@ -6,9 +6,24 @@ import * as dotenv from 'dotenv';
 import ora from 'ora';
 import { displayOutput, formatAgentResponse, getConfig } from './helpers.js';
 import chalk from 'chalk';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+import { CONFIG_FILE } from './consts.js';
 
-// Load environment variables
-dotenv.config();
+// Get the directory where this script is located
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// Load environment variables with proper priority:
+// 1. System environment variables (highest priority - already set)
+// 2. Current working directory .env (project-specific)
+// 3. Script directory .env (tool defaults - lowest priority)
+
+// Load from current working directory (doesn't override existing env vars)
+dotenv.config({ path: resolve(process.cwd(), CONFIG_FILE), override: false });
+
+// Load from script's directory (doesn't override existing env vars)
+dotenv.config({ path: resolve(__dirname, CONFIG_FILE), override: false });
 
 // CLI Program
 const program = new Command();
@@ -575,6 +590,10 @@ program
 
         console.log(chalk.bold('\nGeneral Settings:'));
         console.log(chalk.gray(`  Temperature: ${process.env.TEMPERATURE || '0.7'}`));
+
+        console.log(chalk.bold('\nConfiguration File Locations:'));
+        console.log(chalk.gray(`  Script directory: ${__dirname}`));
+        console.log(chalk.gray(`  Current directory: ${process.cwd()}`));
 
         console.log('\n' + '='.repeat(80) + '\n');
     });
