@@ -27,6 +27,7 @@ async function initializeModels(config: ModelConfig): Promise<void> {
         model = new ChatOllama({
             model: config.model,
             temperature: config.temperature ?? 0.7,
+            topP: config.topP ?? 0.7,
         });
 
         embeddings = new OllamaEmbeddings({

@@ -4,6 +4,7 @@ export interface BaseModelConfig {
     model: string;
     embeddingModel: string;
     temperature?: number;
+    topP?: number;
     tools?: {
         index?: Boolean;
         list?: Boolean;

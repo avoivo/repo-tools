@@ -69,6 +69,7 @@ export function getConfig(): ModelConfig {
             model: process.env.VERTEX_MODEL || 'gemini-1.5-flash',
             embeddingModel: process.env.VERTEX_EMBEDDING_MODEL || 'text-embedding-004',
             temperature: parseFloat(process.env.TEMPERATURE || '0.7'),
+            topP: parseFloat(process.env.TOP_P || '0.7'),
             credentials: process.env.GOOGLE_APPLICATION_CREDENTIALS,
         };
     } else {
@@ -77,6 +78,7 @@ export function getConfig(): ModelConfig {
             model: process.env.OLLAMA_MODEL || 'qwen3:4b',
             embeddingModel: process.env.OLLAMA_EMBEDDING_MODEL || 'mxbai-embed-large',
             temperature: parseFloat(process.env.TEMPERATURE || '0.7'),
+            topP: parseFloat(process.env.TOP_P || '0.7'),
         };
     }
 }
