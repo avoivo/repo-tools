@@ -13,8 +13,6 @@ export interface OllamaConfig extends BaseModelConfig {
 
 export interface VertexAIConfig extends BaseModelConfig {
     provider: 'vertexai';
-    location: string;
-    credentials?: string | undefined;
 }
 
 export type ModelConfig = OllamaConfig | VertexAIConfig;

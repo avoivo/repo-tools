@@ -12,11 +12,10 @@ const __dirname = dirname(__filename);
 
 interface ConfigAnswers {
     useVertexAI: boolean;
-    gcpProjectId?: string;
-    gcpLocation?: string;
     vertexModel?: string;
     vertexEmbeddingModel?: string;
     googleCredentials?: string;
+    googleApiKey?: string;
     ollamaModel?: string;
     ollamaEmbeddingModel?: string;
     temperature?: string;
@@ -84,12 +83,13 @@ const generateEnvContent = (answers: ConfigAnswers, existingEnv: Record<string, 
 
     if (answers.useVertexAI) {
         lines.push('# Vertex AI Configuration');
-        lines.push(`GCP_PROJECT_ID=${answers.gcpProjectId || ''}`);
-        lines.push(`GCP_LOCATION=${answers.gcpLocation || 'us-central1'}`);
         lines.push(`VERTEX_MODEL=${answers.vertexModel || 'gemini-1.5-flash'}`);
         lines.push(`VERTEX_EMBEDDING_MODEL=${answers.vertexEmbeddingModel || 'text-embedding-004'}`);
         if (answers.googleCredentials) {
             lines.push(`GOOGLE_APPLICATION_CREDENTIALS=${answers.googleCredentials}`);
+        }
+        if (answers.googleApiKey) {
+            lines.push(`GOOGLE_API_KEY=${answers.googleApiKey}`);
         }
         lines.push('');
     } else {
@@ -107,9 +107,15 @@ const generateEnvContent = (answers: ConfigAnswers, existingEnv: Record<string, 
 
     // Preserve any existing vars not covered by this setup
     const coveredKeys = new Set([
-        'USE_VERTEX_AI', 'GCP_PROJECT_ID', 'GCP_LOCATION',
-        'VERTEX_MODEL', 'VERTEX_EMBEDDING_MODEL', 'GOOGLE_APPLICATION_CREDENTIALS',
-        'OLLAMA_MODEL', 'OLLAMA_EMBEDDING_MODEL', 'TEMPERATURE', 'TOP_P'
+        'USE_VERTEX_AI',
+        'VERTEX_MODEL',
+        'VERTEX_EMBEDDING_MODEL',
+        'GOOGLE_APPLICATION_CREDENTIALS',
+        'GOOGLE_API_KEY',
+        'OLLAMA_MODEL',
+        'OLLAMA_EMBEDDING_MODEL',
+        'TEMPERATURE',
+        'TOP_P',
     ]);
 
     const otherVars = Object.entries(existingEnv)
@@ -165,16 +171,6 @@ const runSetup = async () => {
         // Vertex AI configuration
         console.log(chalk.bold('\n☁️  Vertex AI Configuration'));
 
-        answers.gcpProjectId = await askWithDefault(
-            'GCP Project ID',
-            existingEnv.GCP_PROJECT_ID || ''
-        );
-
-        answers.gcpLocation = await askWithDefault(
-            'GCP Location',
-            existingEnv.GCP_LOCATION || 'us-central1'
-        );
-
         answers.vertexModel = await askWithDefault(
             'Vertex Model',
             existingEnv.VERTEX_MODEL || 'gemini-1.5-flash'
@@ -184,6 +180,18 @@ const runSetup = async () => {
             'Vertex Embedding Model',
             existingEnv.VERTEX_EMBEDDING_MODEL || 'text-embedding-004'
         );
+
+        const hasApiKey = await askYesNo(
+            'Do you want to specify a google api key?',
+            !!existingEnv.GOOGLE_API_KEY
+        );
+
+        if (hasApiKey) {
+            answers.googleApiKey = await askWithDefault(
+                'Google API Key',
+                existingEnv.GOOGLE_API_KEY || ''
+            );
+        }
 
         const hasCredentials = await askYesNo(
             'Do you want to specify a service account credentials file path?',

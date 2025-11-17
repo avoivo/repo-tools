@@ -36,21 +36,13 @@ async function initializeModels(config: ModelConfig): Promise<void> {
     } else if (config.provider === 'vertexai') {
         console.log(`Using Vertex AI with model: ${config.model}, embeddings: ${config.embeddingModel}`);
 
-        // Set credentials if provided
-        if (config.credentials) {
-            process.env.GOOGLE_APPLICATION_CREDENTIALS = config.credentials;
-            console.log(`Using credentials from: ${config.credentials}`);
-        }
-
         model = new ChatVertexAI({
             model: config.model,
             temperature: config.temperature ?? 0.7,
-            location: config.location,
         });
 
         embeddings = new VertexAIEmbeddings({
             model: config.embeddingModel,
-            location: config.location,
         });
     } else {
         throw new Error(`Unsupported provider: ${(config as any).provider}`);
