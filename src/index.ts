@@ -43,13 +43,13 @@ program
             console.log(chalk.gray(`  Overlap: ${options.overlap}\n`));
 
             spinner.start('Creating agent...');
-            const agent = await createCodeAgent({
-                ...config,
-                tools: {
-                    index: true,
-                },
-                repoPath,
-            });
+            const agent = await createCodeAgent({ ...config },
+                {
+                    index: {
+                        repoPath,
+                    }
+                });
+
             spinner.succeed('Agent created');
 
             spinner.start('Indexing repository... (this may take a while)');
@@ -159,11 +159,8 @@ program
             console.log(chalk.gray(`  Collection: ${options.collection}\n`));
 
             spinner.start('Creating agent...');
-            const agent = await createCodeAgent({
-                ...config,
-                tools: {
-                    list: true,
-                }
+            const agent = await createCodeAgent({ ...config }, {
+                list: true
             });
             spinner.succeed('Agent created');
 
@@ -262,14 +259,13 @@ program
             console.log(chalk.gray(`  Collection: ${options.collection}\n`));
 
             spinner.start('Creating agent...');
-            const agent = await createCodeAgent({
-                ...config,
-                tools: {
-                    list: true,
-                    search: true,
-                    fileSystem: true,
-                },
+
+            const agent = await createCodeAgent({ ...config }, {
+                list: true,
+                search: true,
+                fileSystem: true,
             });
+
             spinner.succeed('Agent created');
 
             spinner.start('Generating tests...');
@@ -472,12 +468,9 @@ program
             console.log(chalk.gray(`  Query: ${query}\n`));
 
             spinner.start('Creating agent...');
-            const agent = await createCodeAgent({
-                ...config,
-                tools: {
-                    list: true,
-                    search: true,
-                }
+            const agent = await createCodeAgent({ ...config }, {
+                list: true,
+                search: true,
             });
             spinner.succeed('Agent created');
 

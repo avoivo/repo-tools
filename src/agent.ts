@@ -4,7 +4,7 @@ import { ChatVertexAI, VertexAIEmbeddings } from "@langchain/google-vertexai";
 import { ChromaClient } from "chromadb";
 import { BaseChatModel } from "@langchain/core/language_models/chat_models";
 import { Embeddings } from "@langchain/core/embeddings";
-import { type ModelConfig } from "./types.js";
+import { ToolsConfig, type ModelConfig } from "./types.js";
 import createIndexRepositoryTool from "./tools/indexRepository.js";
 import createListIndexedFilesTool from "./tools/listIndexedFiles.js";
 import createSearchRepositoryTool from "./tools/searchRepository.js";
@@ -61,24 +61,24 @@ async function initializeModels(config: ModelConfig): Promise<void> {
 
 
 // Function to create agent with specified configuration
-async function createCodeAgent(config: ModelConfig): Promise<ReactAgent> {
+async function createCodeAgent(config: ModelConfig, toolsConfig: ToolsConfig): Promise<ReactAgent> {
     await initializeModels(config);
 
     const tools = [];
 
-    if (config.tools?.index && config.repoPath) {
-        tools.push(createIndexRepositoryTool(embeddings, chromaClient, config.repoPath))
+    if (toolsConfig.index && toolsConfig.index.repoPath) {
+        tools.push(createIndexRepositoryTool(embeddings, chromaClient, toolsConfig.index.repoPath))
     }
 
-    if (config.tools?.list) {
+    if (toolsConfig.list) {
         tools.push(createListIndexedFilesTool(chromaClient))
     }
 
-    if (config.tools?.search) {
+    if (toolsConfig.search) {
         tools.push(createSearchRepositoryTool(embeddings, chromaClient))
     }
 
-    if (config.tools?.fileSystem) {
+    if (toolsConfig.fileSystem) {
         tools.push(createFileSystemTool(chromaClient))
     }
 

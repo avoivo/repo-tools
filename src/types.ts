@@ -5,13 +5,6 @@ export interface BaseModelConfig {
     embeddingModel: string;
     temperature?: number;
     topP?: number;
-    tools?: {
-        index?: Boolean;
-        list?: Boolean;
-        search?: Boolean;
-        fileSystem?: Boolean;
-    }
-    repoPath?: string;
 }
 
 export interface OllamaConfig extends BaseModelConfig {
@@ -30,4 +23,14 @@ export interface FileInfo {
     path: string;
     content: string;
     relativePath: string;
+}
+
+
+export interface ToolsConfig {
+    index?: {
+        repoPath?: string;
+    };
+    list?: Boolean;
+    search?: Boolean;
+    fileSystem?: Boolean;
 }
