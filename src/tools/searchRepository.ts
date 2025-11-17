@@ -14,7 +14,7 @@ const createSearchRepositoryTool = (embeddings: Embeddings, chromaClient: Chroma
         const {
             query,
             collectionName,
-            nResults = 5
+            nResults = 100
         } = input;
 
         try {
@@ -68,7 +68,7 @@ ${doc}
         schema: z.object({
             query: z.string().describe("Natural language query describing what code to find"),
             collectionName: z.string().describe("Name of the ChromaDB collection"),
-            nResults: z.number().optional().describe("Number of results to return (default: 5)"),
+            nResults: z.number().optional().describe("Number of results to return (default: 100)"),
         }),
     }
 );
