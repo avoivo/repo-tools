@@ -59,13 +59,9 @@ export function getConfig(): ModelConfig {
     const useVertexAI = process.env.USE_VERTEX_AI === 'true';
 
     if (useVertexAI) {
-        if (!process.env.GCP_PROJECT_ID) {
-            throw new Error('GCP_PROJECT_ID is required when using Vertex AI');
-        }
-
         return {
             provider: 'vertexai',
-            model: process.env.VERTEX_MODEL || 'gemini-1.5-flash',
+            model: process.env.VERTEX_MODEL || 'gemini-2.5-flash',
             embeddingModel: process.env.VERTEX_EMBEDDING_MODEL || 'text-embedding-004',
             temperature: parseFloat(process.env.TEMPERATURE || '0.7'),
             topP: parseFloat(process.env.TOP_P || '0.7'),

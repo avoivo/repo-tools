@@ -83,7 +83,7 @@ const generateEnvContent = (answers: ConfigAnswers, existingEnv: Record<string, 
 
     if (answers.useVertexAI) {
         lines.push('# Vertex AI Configuration');
-        lines.push(`VERTEX_MODEL=${answers.vertexModel || 'gemini-1.5-flash'}`);
+        lines.push(`VERTEX_MODEL=${answers.vertexModel || 'gemini-2.5-flash'}`);
         lines.push(`VERTEX_EMBEDDING_MODEL=${answers.vertexEmbeddingModel || 'text-embedding-004'}`);
         if (answers.googleCredentials) {
             lines.push(`GOOGLE_APPLICATION_CREDENTIALS=${answers.googleCredentials}`);
@@ -94,7 +94,7 @@ const generateEnvContent = (answers: ConfigAnswers, existingEnv: Record<string, 
         lines.push('');
     } else {
         lines.push('# Ollama Configuration');
-        lines.push(`OLLAMA_MODEL=${answers.ollamaModel || 'qwen2.5:3b'}`);
+        lines.push(`OLLAMA_MODEL=${answers.ollamaModel || 'qwen3:4b'}`);
         lines.push(`OLLAMA_EMBEDDING_MODEL=${answers.ollamaEmbeddingModel || 'mxbai-embed-large'}`);
         lines.push('');
     }
