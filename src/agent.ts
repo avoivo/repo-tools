@@ -71,7 +71,7 @@ async function createCodeAgent(config: ModelConfig, toolsConfig: ToolsConfig): P
     }
 
     if (toolsConfig.fileSystem) {
-        tools.push(createFileSystemTool(chromaClient))
+        tools.push(createFileSystemTool(chromaClient, toolsConfig.fileSystem.outputPath))
     }
 
     const agent: ReactAgent = createAgent({

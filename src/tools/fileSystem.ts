@@ -22,7 +22,7 @@ function resolveSandboxedPath(root: string, relativePath: string): string {
 
 
 // tool to store files on the filesystem
-const createFileSystemTool = (chromaClient: ChromaClient) =>
+const createFileSystemTool = (chromaClient: ChromaClient, outputPath?: string) =>
     tool(
         async (input: {
             collectionName?: string;
@@ -34,7 +34,7 @@ const createFileSystemTool = (chromaClient: ChromaClient) =>
 
             try {
                 const collection: Collection = await chromaClient.getCollection({ name: collectionName! });
-                const destinationRoot = collection?.metadata?.["custom:root"] as string
+                const destinationRoot = outputPath ? outputPath : collection?.metadata?.["custom:root"] as string
                 if (!destinationRoot) {
                     throw new Error("Destination root was not set.");
                 }

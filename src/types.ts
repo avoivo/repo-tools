@@ -30,5 +30,7 @@ export interface ToolsConfig {
     };
     list?: Boolean;
     search?: Boolean;
-    fileSystem?: Boolean;
+    fileSystem?: {
+        outputPath?: string;
+    };
 }

@@ -20,7 +20,7 @@ const createListIndexedFilesTool = (chromaClient: ChromaClient) => tool(
             if (results.metadatas) {
                 for (const metadata of results.metadatas) {
                     if (metadata) {
-                        files.add(metadata.filePath as string)
+                        files.add(`filePath: ${metadata.filePath} normalizedPath: ${metadata.normalizedPath}`)
                     }
                 }
             }

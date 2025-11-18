@@ -99,9 +99,14 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
                     const ids: string[] = chunks.map((_: Document, idx: number) =>
                         `${file.relativePath}_chunk_${idx}`
                     );
+
+                    const absolutePath = path.resolve(file.relativePath);
+                    const normalizedPath = path.normalize(absolutePath);
+
                     const documents: string[] = chunks.map((chunk: Document) => chunk.pageContent);
                     const metadatas: Metadata[] = chunks.map((chunk: Document, idx: number) => ({
                         filePath: file.relativePath,
+                        normalizedPath,
                         chunkIndex: idx,
                         totalChunks: chunks.length,
                         fileType: path.extname(file.relativePath),
@@ -127,7 +132,9 @@ const createIndexRepositoryTool = (embeddings: Embeddings, chromaClient: ChromaC
             }
 
             console.log(`Successfully indexed ${files.length} files (${totalChunks} chunks)`);
-            return `Successfully indexed ${files.length} files (${totalChunks} chunks) from ${repoPath} into collection '${collectionName}'`;
+
+            return `Successfully indexed ${files.length} files (${totalChunks} chunks) from ${repoPath} into collection '${collectionName}. \n Files processed : \n${files.map(f => `\n${f.relativePath}`)} '
+            `;
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
             console.error(`Error indexing repository: ${errorMessage}`);
