@@ -206,6 +206,7 @@ program
 
             console.log(chalk.cyan('\nQuery Parameters:'));
             console.log(chalk.gray(`  Collection: ${options.collection}`));
+            options.output && console.log(chalk.gray(`  Output: ${options.output}`));
             console.log(chalk.gray(`  Query: ${query}\n`));
 
             spinner.start('Creating agent...');
